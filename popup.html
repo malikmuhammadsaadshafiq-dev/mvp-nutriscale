@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriScale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="mesh-bg">
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🥗</div>
+        <h1>NutriScale</h1>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="calculator">Calculator</button>
+      <button class="tab-btn" data-tab="substitutions">Subs</button>
+      <button class="tab-btn" data-tab="vault">Vault</button>
+      <button class="tab-btn" data-tab="dashboard">Progress</button>
+    </nav>
+
+    <main class="content">
+      <section id="calculator" class="tab-content active">
+        <div class="card">
+          <h2>Serving Size Calculator</h2>
+          <div class="input-group">
+            <label>Original Servings</label>
+            <input type="number" id="origServings" value="4" min="1">
+          </div>
+          <div class="input-group">
+            <label>Desired Servings</label>
+            <input type="range" id="servingSlider" min="1" max="20" value="4" class="slider">
+            <span id="servingValue" class="slider-value">4 servings</span>
+          </div>
+          <div class="nutrition-preview">
+            <div class="macro-item">
+              <span class="macro-label">Calories</span>
+              <span class="macro-value" id="calPreview">450</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-label">Protein</span>
+              <span class="macro-value" id="proteinPreview">35g</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-label">Carbs</span>
+              <span class="macro-value" id="carbsPreview">48g</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-label">Fat</span>
+              <span class="macro-value" id="fatPreview">12g</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="substitutions" class="tab-content">
+        <div class="card">
+          <h2>Ingredient Swap</h2>
+          <form id="subForm">
+            <div class="input-group">
+              <label>Original Ingredient</label>
+              <input type="text" id="origIngredient" placeholder="e.g., White Rice" required>
+            </div>
+            <div class="input-group">
+              <label>Substitute With</label>
+              <input type="text" id="newIngredient" placeholder="e.g., Cauliflower Rice" required>
+            </div>
+            <button type="submit" class="btn-primary">Calculate Impact</button>
+          </form>
+          <div id="subResult" class="sub-result hidden">
+            <div class="impact-header">Macro Impact Preview</div>
+            <div class="impact-grid">
+              <div class="impact-item negative">
+                <span>-120 cal</span>
+                <small>Calories</small>
+              </div>
+              <div class="impact-item positive">
+                <span>+4g</span>
+                <small>Protein</small>
+              </div>
+            </div>
+            <div class="allergen-alert">⚠️ Check for soy allergens</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vault" class="tab-content">
+        <div class="card">
+          <h2>Recipe Vault</h2>
+          <form id="recipeForm">
+            <div class="input-group">
+              <input type="text" id="recipeName" placeholder="Recipe name (e.g., Chicken Stir Fry)" required>
+            </div>
+            <div class="input-row">
+              <input type="number" id="recipeCal" placeholder="Cal" required>
+              <input type="number" id="recipeProtein" placeholder="Protein (g)" required>
+              <input type="number" id="recipeCarbs" placeholder="Carbs (g)" required>
+            </div>
+            <button type="submit" class="btn-primary">Add Recipe</button>
+          </form>
+        </div>
+        
+        <div id="recipeList" class="recipe-list"></div>
+        
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon">📭</div>
+          <p>No recipes yet</p>
+          <small>Add your first recipe above to get started</small>
+        </div>
+      </section>
+
+      <section id="dashboard" class="tab-content">
+        <div class="card">
+          <h2>Weekly Progress</h2>
+          <div class="goal-tracker">
+            <div class="goal-item">
+              <span>Calories</span>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%"></div>
+              </div>
+              <small>1,850 / 2,400</small>
+            </div>
+            <div class="goal-item">
+              <span>Protein</span>
+              <div class="progress-bar">
+                <div class="progress-fill protein" style="width: 60%"></div>
+              </div>
+              <small>90g / 150g</small>
+            </div>
+          </div>
+          <div class="chart-container">
+            <div class="chart-placeholder">
+              <div class="chart-bar" style="height: 40%"></div>
+              <div class="chart-bar" style="height: 65%"></div>
+              <div class="chart-bar" style="height: 80%"></div>
+              <div class="chart-bar" style="height: 55%"></div>
+              <div class="chart-bar" style="height: 90%"></div>
+              <div class="chart-bar" style="height: 70%"></div>
+              <div class="chart-bar" style="height: 45%"></div>
+            </div>
+            <div class="chart-labels">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
